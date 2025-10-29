@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyHub Analytics Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+  <header class="bg-indigo-600 text-white py-4">
+    <div class="container mx-auto flex justify-between items-center px-6">
+      <h1 class="text-2xl font-bold">📊 StudyHub Dashboard</h1>
+      <nav>
+        <a href="index.html" class="hover:underline mr-4">Home</a>
+        <a href="notes.html" class="hover:underline mr-4">Notes</a>
+        <a href="papers.html" class="hover:underline mr-4">Papers</a>
+        <a href="dashboard.html" class="underline font-semibold">Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container mx-auto py-10 px-6">
+    <h2 class="text-3xl font-bold mb-6 text-center">📈 Analytics Overview</h2>
+
+    <!-- Grid Layout -->
+    <div class="grid md:grid-cols-2 gap-8">
+      <!-- Downloads Chart -->
+      <div class="bg-white shadow rounded-xl p-6">
+        <h3 class="text-xl font-semibold mb-4">Top Downloaded Resources</h3>
+        <canvas id="downloadsChart"></canvas>
+      </div>
+
+      <!-- Visits Chart -->
+      <div class="bg-white shadow rounded-xl p-6">
+        <h3 class="text-xl font-semibold mb-4">Page Visit Statistics</h3>
+        <canvas id="visitsChart"></canvas>
+      </div>
+
+      <!-- Subject Popularity -->
+      <div class="bg-white shadow rounded-xl p-6">
+        <h3 class="text-xl font-semibold mb-4">Popular Subjects</h3>
+        <canvas id="subjectChart"></canvas>
+      </div>
+
+      <!-- Monthly Activity -->
+      <div class="bg-white shadow rounded-xl p-6">
+        <h3 class="text-xl font-semibold mb-4">Monthly User Activity</h3>
+        <canvas id="activityChart"></canvas>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-indigo-600 text-white text-center py-6 mt-10">
+    <p>© 2025 StudyHub Team | Analytics Dashboard</p>
+  </footer>
+
+  <script>
+    // --- Chart.js Example Data ---
+    const downloadsData = {
+      labels: ["Math Notes", "Physics Notes", "Chemistry Notes", "CS Notes"],
+      datasets: [{
+        label: "Downloads",
+        data: [120, 95, 80, 130],
+        backgroundColor: ["#6366F1", "#8B5CF6", "#EC4899", "#10B981"]
+      }]
+    };
+
+    const visitsData = {
+      labels: ["Home", "Notes", "Papers", "Resources", "Dashboard"],
+      datasets: [{
+        label: "Visits",
+        data: [300, 220, 180, 150, 200],
+        backgroundColor: "#3B82F6"
+      }]
+    };
+
+    const subjectData = {
+      labels: ["Math", "Physics", "Chemistry", "Computer Science"],
+      datasets: [{
+        data: [35, 30, 20, 15],
+        backgroundColor: ["#6366F1", "#10B981", "#F59E0B", "#EF4444"]
+      }]
+    };
+
+    const activityData = {
+      labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+      datasets: [{
+        label: "Active Users",
+        data: [40, 65, 80, 95, 110, 130],
+        borderColor: "#6366F1",
+        fill: false,
+        tension: 0.3
+      }]
+    };
+
+    // --- Chart.js Configurations ---
+    new Chart(document.getElementById("downloadsChart"), { type: "bar", data: downloadsData });
+    new Chart(document.getElementById("visitsChart"), { type: "bar", data: visitsData });
+    new Chart(document.getElementById("subjectChart"), { type: "doughnut", data: subjectData });
+    new Chart(document.getElementById("activityChart"), { type: "line", data: activityData });
+  </script>
+</body>
+</html>

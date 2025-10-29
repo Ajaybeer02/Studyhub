@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Timetable</title>
+  <link rel="stylesheet" href="css/timetable.css" />
+</head>
+<body>
+  <section class="timetable-container">
+    <h1>📅 Study Timetable</h1>
+    <p>Create and customize your daily study plan.</p>
+
+    <div class="controls">
+      <button id="addRowBtn">➕ Add Row</button>
+      <button id="saveBtn">💾 Save Plan</button>
+      <button id="clearBtn">🗑️ Clear All</button>
+    </div>
+
+    <table id="timetable">
+      <thead>
+        <tr>
+          <th>⏰ Time</th>
+          <th>📘 Subject</th>
+          <th>🎯 Goal / Task</th>
+          <th>📅 Date</th>
+          <th>⚙️ Action</th>
+        </tr>
+      </thead>
+      <tbody id="timetableBody"></tbody>
+    </table>
+  </section>
+
+  <script src="js/timetable.js"></script>
+</body>
+</html>

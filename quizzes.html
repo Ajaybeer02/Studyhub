@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyHub Quiz</title>
+  <link rel="stylesheet" href="css/quiz.css" />
+</head>
+<body>
+  <div class="quiz-container">
+    <h1>🧠 StudyHub Quiz</h1>
+    <p class="subtitle">Sharpen your mind with interactive quizzes!</p>
+
+    <div class="quiz-controls" id="categorySelectSection">
+      <select id="category">
+        <option value="">-- Select a Category --</option>
+        <option value="cn">Computer Networks</option>
+        <option value="oops">OOPs Concepts</option>
+        <option value="c">C Programming</option>
+        <option value="cpp">C++ Programming</option>
+        <option value="web">Web Development</option>
+      </select>
+      <button id="startQuiz">🚀 Start Quiz</button>
+    </div>
+
+    <div id="quizCard" class="quiz-card hidden">
+      <div class="question-header">
+        <span id="progressText">Question 1 of 20</span>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <h2 id="questionText">Loading question...</h2>
+      <div id="optionsContainer" class="options"></div>
+      <button id="nextBtn" class="hidden">Next ➡️</button>
+    </div>
+
+    <div id="resultCard" class="result-card hidden">
+      <h2>🎉 Quiz Complete!</h2>
+      <p id="scoreSummary"></p>
+      <p id="feedbackText"></p>
+      <div class="result-actions">
+        <button id="retryBtn">🔁 Retry Quiz</button>
+        <button id="backBtn">🏠 Back to Categories</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>

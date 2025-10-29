@@ -1,0 +1,25 @@
+const express = require('express');
+const path = require('path');
+
+const app = express();
+const PORT = 3000;
+
+const frontendPath = path.join(__dirname, 'Frontend');
+console.log("Simple server, serving:", frontendPath);
+
+app.use(express.static(frontendPath));
+
+app.get('/', (req, res) => {
+  res.sendFile(path.join(frontendPath, 'index.html'), (err) => {
+    if (err) {
+      console.error("❌ Error in sendFile simple:", err);
+      res.status(500).send("Error loading index.html");
+    }
+  });
+});
+
+app.listen(PORT, () => {
+  console.log(`✅ Simple server running at http://localhost:${PORT}`);
+});
+
+

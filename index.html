@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyHub - Your Smart Study Companion</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    .hover-scale {
+      transition: transform 0.3s ease;
+    }
+    .hover-scale:hover {
+      transform: scale(1.05);
+    }
+  </style>
+
+  <script>
+    // ✅ Event tracking (optional)
+    function trackEvent(event, details = {}) {
+      fetch("/api/track", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ event, details }),
+      })
+      .then((res) => {
+        if (res.ok) console.log("📡 Event tracked:", event);
+      })
+      .catch((err) => {
+        console.error("Tracking failed:", err);
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      trackEvent("page_loaded", { page: "index.html" });
+    });
+  </script>
+</head>
+
+<body class="opacity-0 transition-opacity duration-1000 bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-white">
+  <script>
+    // Fade-in effect
+    window.addEventListener("load", () => document.body.classList.remove("opacity-0"));
+  </script>
+
+  <!-- Navbar -->
+  <header class="bg-white dark:bg-gray-800 shadow-md sticky top-0 z-50">
+    <nav class="container mx-auto flex items-center justify-between py-4 px-6">
+      <h1 class="text-2xl font-bold text-indigo-600">📚 StudyHub</h1>
+      <div class="flex items-center space-x-6">
+        <a href="#resources" class="hover:text-indigo-500">Resources</a>
+        <a href="#about" class="hover:text-indigo-500">About</a>
+        <a href="#testimonials" class="hover:text-indigo-500">Testimonials</a>
+        <a href="#contact" class="hover:text-indigo-500">Contact</a>
+        <a href="dashboard.html" class="hover:text-indigo-500">Dashboard</a>
+        <button id="loginBtn" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700">Login</button>
+        <button id="darkModeToggle" class="ml-4 text-2xl">🌙</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="text-center py-20 bg-gradient-to-r from-indigo-500 to-purple-600 text-white">
+    <h2 class="text-4xl md:text-5xl font-extrabold">Welcome to StudyHub 🚀</h2>
+    <p class="mt-4 text-lg">One-stop solution for notes, papers, quizzes & study planning.</p>
+    <a href="#resources" class="mt-6 inline-block bg-white text-indigo-600 font-semibold px-6 py-3 rounded-xl shadow hover:scale-105 transition">
+      Start Learning
+    </a>
+  </section>
+
+  <!-- Resources Section -->
+  <section id="resources" class="container mx-auto py-16 px-6">
+    <h2 class="text-3xl font-bold text-center mb-10">📂 Explore Resources</h2>
+    <div class="grid md:grid-cols-4 gap-6">
+      <!-- Notes -->
+      <div class="bg-white dark:bg-gray-800 shadow rounded-xl p-6 hover:shadow-xl transition hover-scale">
+        <h3 class="text-xl font-bold">📘 Notes</h3>
+        <p class="mt-2 text-gray-600 dark:text-gray-300">Organized notes for all subjects.</p>
+        <a href="notes.html" class="text-indigo-600 font-semibold mt-3 inline-block">View Notes →</a>
+      </div>
+
+      <!-- Papers -->
+      <div class="bg-white dark:bg-gray-800 shadow rounded-xl p-6 hover:shadow-xl transition hover-scale">
+        <h3 class="text-xl font-bold">📄 Papers</h3>
+        <p class="mt-2 text-gray-600 dark:text-gray-300">Previous year solved question papers.</p>
+        <a href="papers.html" class="text-indigo-600 font-semibold mt-3 inline-block">Explore Papers →</a>
+      </div>
+
+      <!-- Quizzes -->
+      <div class="bg-white dark:bg-gray-800 shadow rounded-xl p-6 hover:shadow-xl transition hover-scale">
+        <h3 class="text-xl font-bold">📝 Quizzes</h3>
+        <p class="mt-2 text-gray-600 dark:text-gray-300">Interactive quizzes for quick revision.</p>
+        <a href="quizzes.html" class="text-indigo-600 font-semibold mt-3 inline-block">Start Quiz →</a>
+      </div>
+
+      <!-- Timetable -->
+      <div class="bg-white dark:bg-gray-800 shadow rounded-xl p-6 hover:shadow-xl transition hover-scale">
+        <h3 class="text-xl font-bold">📅 Timetable</h3>
+        <p class="mt-2 text-gray-600 dark:text-gray-300">Generate study timetables easily.</p>
+        <a href="timetable.html" class="text-indigo-600 font-semibold mt-3 inline-block">Create Plan →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="bg-gray-100 dark:bg-gray-700 py-16 px-6">
+    <div class="container mx-auto text-center">
+      <h2 class="text-3xl font-bold mb-6">ℹ️ About StudyHub</h2>
+      <p class="max-w-3xl mx-auto text-lg">
+        StudyHub simplifies student life by bringing together <strong>Notes, Papers, Quizzes, and Timetables</strong> 
+        in one place — helping you save time, prepare better, and achieve success.
+      </p>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="container mx-auto py-16 px-6">
+    <h2 class="text-3xl font-bold text-center mb-10">💬 What Students Say</h2>
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow hover:shadow-lg transition">
+        <p>"StudyHub helped me ace my exams! The notes and quizzes made revision super easy."</p>
+        <span class="block mt-4 font-semibold">— Priya, BCA 3rd Year</span>
+      </div>
+      <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow hover:shadow-lg transition">
+        <p>"All resources in one place! The timetable feature kept me disciplined."</p>
+        <span class="block mt-4 font-semibold">— Aman, B.Com 2nd Year</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="bg-indigo-600 text-white py-10">
+    <div class="container mx-auto text-center">
+      <h3 class="text-2xl font-bold">📞 Contact StudyHub Team</h3>
+      <p>Email: contact@studyhub.in | WhatsApp: +91 94XXX-XXX44</p>
+
+      <div class="flex justify-center space-x-4 mt-4 text-2xl">
+        <a href="#" class="hover:text-gray-200">🌐</a>
+        <a href="#" class="hover:text-gray-200">🐦</a>
+        <a href="#" class="hover:text-gray-200">📸</a>
+      </div>
+
+      <p class="mt-4">© 2025 StudyHub | Designed by <strong>Ajaybeer Singh</strong></p>
+    </div>
+  </footer>
+
+  <!-- Login/Signup Modal -->
+  <div id="authModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center">
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 w-96 relative">
+      <button id="closeModal" class="absolute top-3 right-3 text-xl">✖</button>
+      <h2 id="modalTitle" class="text-2xl font-bold mb-4">Login</h2>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="space-y-4">
+        <input type="email" placeholder="Email" class="w-full p-2 border rounded-lg" />
+        <input type="password" placeholder="Password" class="w-full p-2 border rounded-lg" />
+        <button class="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700">Login</button>
+      </form>
+
+      <!-- Signup Form -->
+      <form id="signupForm" class="space-y-4 hidden">
+        <input type="text" placeholder="Full Name" class="w-full p-2 border rounded-lg" />
+        <input type="email" placeholder="Email" class="w-full p-2 border rounded-lg" />
+        <input type="password" placeholder="Password" class="w-full p-2 border rounded-lg" />
+        <button class="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700">Sign Up</button>
+      </form>
+
+      <p class="text-center mt-4 text-sm text-gray-600 dark:text-gray-300">
+        <span id="toggleAuth" class="text-indigo-600 font-semibold cursor-pointer hover:underline">
+          Don’t have an account? Sign Up
+        </span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    const loginBtn = document.getElementById('loginBtn');
+    const authModal = document.getElementById('authModal');
+    const closeModal = document.getElementById('closeModal');
+    const toggleAuth = document.getElementById('toggleAuth');
+    const loginForm = document.getElementById('loginForm');
+    const signupForm = document.getElementById('signupForm');
+    const modalTitle = document.getElementById('modalTitle');
+    const darkModeToggle = document.getElementById('darkModeToggle');
+
+    // 🌙 Dark Mode
+    darkModeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      darkModeToggle.textContent = 
+        document.documentElement.classList.contains('dark') ? '☀️' : '🌙';
+    });
+
+    // 🧑‍🎓 Open/close modal
+    loginBtn.addEventListener('click', () => authModal.classList.remove('hidden'));
+    closeModal.addEventListener('click', () => authModal.classList.add('hidden'));
+    authModal.addEventListener('click', (e) => {
+      if (e.target === authModal) authModal.classList.add('hidden');
+    });
+
+    // 🔁 Toggle Login ↔ Signup
+    toggleAuth.addEventListener('click', () => {
+      const isLoginVisible = !loginForm.classList.contains('hidden');
+      loginForm.classList.toggle('hidden');
+      signupForm.classList.toggle('hidden');
+      modalTitle.textContent = isLoginVisible ? 'Sign Up' : 'Login';
+      toggleAuth.textContent = isLoginVisible
+        ? 'Already have an account? Login'
+        : 'Don’t have an account? Sign Up';
+    });
+  </script>
+</body>
+</html>
